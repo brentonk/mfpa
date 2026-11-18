@@ -449,6 +449,7 @@ If an interior point $x^*$ is a local maximizer or minimizer of $f$, then $x^*$ 
 
 ::: {.optional title="Formal proof of @thm-first-order-condition"}
 I will prove the following equivalent statement (formally, the contrapositive of @thm-first-order-condition): if $x^* \in \intr X$ and $f'(x^*) \neq 0$, then $x^*$ is neither a local maximizer nor a local minimizer.
+[The contrapositive is not defined until @sec-logic; add a forward pointer?]{.todo}
 
 Suppose $x^*$ is not an endpoint of $X$, meaning there is a value $\eta > 0$ such that $(x - \eta, x + \eta) \subseteq X$, and that $f'(x^*) \neq 0$.
 We will consider the case in which $f'(x^*) > 0$.

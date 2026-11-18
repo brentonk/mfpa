@@ -504,6 +504,7 @@ The complement of the complement in turn is $$(X^c)^c = U \setminus X^c = \{2, 4
 
 The equality $(X^c)^c = X$ is not special to this example---it's a general property of the complement.
 We'll see soon enough how to prove this claim formally.
+["Soon enough" is now the logic chapter at the end of the course (@sec-logic)]{.todo}
 For now, it'll suffice to observe that $(X^c)^c = \{x \in U \mid x \notin X^c\}$.
 But if an element $x$ is *not* an element of the complement $X^c$, then it must be an element of the original set $X$.
 Hence $(X^c)^c = \{x \in U \mid x \in X\} = X$.

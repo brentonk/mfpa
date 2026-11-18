@@ -60,6 +60,7 @@ book:
     - optimization.qmd
     - linear_algebra.qmd
     - multivariable_calculus.qmd
+    - logic.qmd
     - references.qmd
   license: "CC BY-NC-SA 4.0"
   sidebar:
