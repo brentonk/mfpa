@@ -1,28 +1,16 @@
 # Formal Logic and Proofs {#sec-logic}
 
-<!--
-TODO:
-- Informal introduction to predicate logic (for all statements)
-- Carry over dropped proofs from set theory section
--->
+## On provable statements
 
-[Rewrite the opening for a closing chapter: the text below frames logic as the first unit of the course (e.g., "this first unit of the course")]{.todo}
-
-When you think about math, you probably think about numbers.
-The majority of the math classes you've taken in your life have been about how to manipulate numbers.
-But don't panic if you're the kind of person who grimaces a bit when you have to calculate a tip by hand --- your success as a political scientist will have nothing to do with your ability to add or multiply numbers in your head.
-That's what we have computers for.
-
-In this course, we will approach math from a different angle.
-Our goal will be to make statements that are [provably true]{.concept definition="A statement whose truth can be defended against all challenges, using only rules of logical inference."}.
+We will use formal logic to make statements that are [provably true]{.concept definition="A statement whose truth can be defended against all challenges, using only rules of logical inference."}.
 In essence, a statement is provably true if there is a logical defense against any possible objection to the statement.
-Anyone who follows the rules of deductive logic --- the ones we will work through in this first unit of the course --- must agree that the statement is true.
+Anyone who follows the rules of deductive logic---the ones we will work through in this first unit of the course---must agree that the statement is true.
 
 Plenty of things are true in the ordinary sense of the word, yet are not *provably* true in the mathematical sense.
 For example, it is true that Joe Biden won the 2020 presidential election.
 However, the truth of this statement is established through empirical observation, not through logical deduction alone.
 In other words, at least some defenses against objections to this statement rely on findings of fact.
-If you say "I don't think Joe Biden won the 2020 presidential election because I don't think Joe Biden exists", I need to convince you that Joe Biden exists, which isn't a matter of logic alone.
+If you say "I don't think Joe Biden won the 2020 presidential election because I don't think Joe Biden exists," I need to convince you that Joe Biden exists, which isn't a matter of logic alone.
 
 On the other hand, the following statement is provably true: "If (a) only one person can win a presidential election, and (b) Joe Biden won the 2020 presidential election, and (c) Joe Biden is not Donald Trump, then (d) Donald Trump did not win the 2020 presidential election."
 Once you accept the premises (a), (b), and (c), you have no choice but to reach the conclusion (d).
@@ -83,9 +71,9 @@ But there are important distinctions among them.
 
 In one sense, our goal with formal logic will be to take compound sentences and sort them into these three categories: those that must be true, those that must be false, and those that are indeterminate, whose truth value cannot be deduced by logic alone.
 
-You might think that the sentences that must be true --- the tautologies --- are inherently uninteresting.
+You might think that the sentences that must be true---the tautologies---are inherently uninteresting.
 Certainly no one is going to be surprised that either the tariffs caused the stock market to crash or they didn't.
-And yet there are indeed statements that are tautological yet nonobvious on first glance.
+And yet there are indeed more complex statements that are tautological yet nonobvious on first glance.
 
 ::: {.remark title="A nonobvious tautology: The Gibbard-Satterthwaite Theorem"}
 Strategic voting is the phenomenon where people vote for candidates who are not their personal favorite because they think their favorite does not have a realistic shot of winning.
@@ -97,9 +85,8 @@ Recently activists have taken up the cause of [ranked-choice voting](https://en.
 Despite the best hopes of these activists, there is no voting system that is guaranteed to eliminate the incentives for strategic voting.
 I do not merely mean that such a system has not been found yet.
 It cannot exist, as proven by the [Gibbard-Satterthwaite Theorem](https://en.wikipedia.org/wiki/Gibbard%E2%80%93Satterthwaite_theorem).
-If we define a voting system as a rule that takes people's reports of their preferences over candidates as inputs and produces a winner as an output, the following statement is a logical tautology:
 
-> If a voting system allows for more than two candidates and is not "dictatorial" (i.e., there is not one voter whose top choice is guaranteed to be the winner), then there are circumstances where at least one voter can attain a better outcome for herself by misrepresenting her sincere preference.
+Specifically, if we define a voting system as a rule that takes people's reports of their preferences over candidates as inputs and produces a winner as an output, the following statement is a logical tautology: If a voting system allows for more than two candidates and is not "dictatorial" (i.e., there is not one voter whose top choice is guaranteed to be the winner), then there are circumstances where at least one voter can attain a better outcome for herself by misrepresenting her sincere preference.
 
 This statement is not obviously true at first glance.
 And yet it is a logical tautology that is provably true.
@@ -116,10 +103,6 @@ For example, $P$ might be the statement "The 'Liberation Day' tariffs caused the
 We will build compound sentences using three operators.
 The first is the [not]{.concept entry="Negation" definition="An operation on a single sentence that flips the truth value of the sentence, denoted $\neg P$. $P$ [true]{.tt} means $\neg P$ is [false]{.ff}, and $P$ [false]{.ff} means $\neg P$ is [true]{.tt}."} operator, denoted by $\neg P$.
 The rules of the "not" operator are simple: $\neg P$ is true whenever $P$ is false, and $\neg P$ is false whenever $P$ is true.
-
-::: {.remark title="Keeping the notation straight"}
-If you get lost, @tbl-logical-operators below contains a summary of all the logical operators.
-:::
 
 The second basic operator is [and]{.concept definition="An operation on two sentences that indicates whether [both]{.underline} are true, denoted $P \land Q$."}, which connects two sentences, denoted $P \land Q$.
 An "and" statement is true whenever both underlying statements are true, and false otherwise.
@@ -207,7 +190,7 @@ For example, consider the compound sentence "$P$ is true, or $P$ is false and $Q
 We would write this as $P \lor (\neg P \land Q)$.
 That lets us distinguish it from the otherwise similar sentence "$P$ is true or $P$ is false, and $Q$ is true," written as $(P \lor \neg P) \land Q$.
 
-Square brackets have the same meaning as parentheses --- I just try to alternate between parentheses and brackets to make it easier to keep everything straight.
+Square brackets have the same meaning as parentheses---I just try to alternate between parentheses and brackets to make it easier to keep everything straight.
 For example, I would write the negation of the sentence $(P \land Q) \lor (R \land S)$ as $$\neg [(P \land Q) \lor (R \land S)].$$
 :::
 
@@ -281,7 +264,7 @@ Fill out the table:
 :::
 
 It's reasonably simple to double-check your work in a truth table using R.
-(Or any programming language --- they're all good at this sort of binary logic exercise.)
+(Or any programming language---they're all good at this sort of binary logic exercise.)
 In R, to set up the rows of a truth table, you can use `expand.grid()` to enumerate all possible true-false combinations.
 
 ```{r truth-table-expand-grid}
@@ -340,7 +323,7 @@ all(part_1 | part_2)
 If-then statements work a bit differently in formal logic than in ordinary language.
 If I told you, "Scream if you see a bear!" and then you screamed, I would run away, having inferred that you saw a bear.
 However, I didn't tell you "Don't scream if you didn't see a bear."
-So in terms of pure logic, there would be no problem with you screaming even if there weren't a bear --- the only way to contradict the command would be to fail to scream when you actually did see a bear.
+So in terms of pure logic, there would be no problem with you screaming even if there weren't a bear---the only way to contradict the command would be to fail to scream when you actually did see a bear.
 
 In the realm of formal logic and mathematics, we will be totally pedantic about our if-then statements.
 If I say "if $P$, then $Q$", the only way to falsify my statement is to show me that $P$ is true and $Q$ is false.
@@ -366,7 +349,7 @@ As an uncontroversial example, let $P$ be "today is Wednesday" and $Q$ be "tomor
 Imagine then we also know that $P$ is true.
 As it happens, at the time I am writing this paragraph, it is indeed Wednesday.
 Given that $P$ implies $Q$, and that $P$ is true, it seems logical for me to deduce that $Q$ is true as well.
-Indeed, this deduction is logical --- the name for this type of inference is [modus ponens]{.concept definition="The logical rule that if $P$ is true and $P \to Q$ is true, then we can infer that $Q$ is true."}.
+Indeed, this deduction is logical---the name for this type of inference is [modus ponens]{.concept definition="The logical rule that if $P$ is true and $P \to Q$ is true, then we can infer that $Q$ is true."}.
 
 You don't have to take the validity of modus ponens on faith.
 We can translate the rule into a compound sentence, and then we can prove that it is a tautology.
@@ -391,16 +374,14 @@ We will use a truth table to show that the statement is a tautology.
 :::
 
 You can think of $P \to Q$ as a statement of a [sufficient condition]{.concept definition="$P$ is a sufficient condition for $Q$ when $P$ being true guarantees that $Q$ is true. The conditional $P \to Q$ means that $P$ is sufficient for $Q$."}: if $P$ is true, then $Q$ must be true, hence $P$ is "sufficient" to ensure that $Q$ holds.
-However, this statement says nothing about whether $P$ is a [necessary condition]{.concept definition="$Q$ is a necessary condition for $P$ when $Q$ has to be true whenever $P$ is true. The conditional $P \to Q$ means that $Q$ is necessary for $P$."} for $Q$ --- something that must be true in order for $Q$ to be true.
+However, this statement says nothing about whether $P$ is a [necessary condition]{.concept definition="$Q$ is a necessary condition for $P$ when $Q$ has to be true whenever $P$ is true. The conditional $P \to Q$ means that $Q$ is necessary for $P$."} for $Q$---something that must be true in order for $Q$ to be true.
 Think about the statement "If Marie is a member of the House of Representatives, then Marie is a politician."
 Being a member of the House is sufficient to be called a politician, but it is not necessary.
 We would still call Marie a politician if she were the president, a senator, a yet-unelected candidate for the House, or even the state comptroller.
 
-[Possible back-references: the first-order necessary condition (@thm-first-order-condition) and second-order sufficient condition (@thm-second-order-condition)]{.todo}
-
 In the same way that the statement $P \to Q$ gives us a sufficient condition for $Q$, it also gives us a necessary condition for $P$.
 Remember that the conditional statement $P \to Q$ turns out to be false when $P$ is true yet $Q$ is false.
-Hence, an alternative way to verbalize $P \to Q$ is "$P$ is true only if $Q$ is true," meaning $Q$ is a necessary --- though perhaps insufficient --- condition for $P$.
+Hence, an alternative way to verbalize $P \to Q$ is "$P$ is true only if $Q$ is true," meaning $Q$ is a necessary---though perhaps insufficient---condition for $P$.
 Returning to the example above, we could say "Marie is a member of the House of Representatives only if she is a politician."
 Being a politician doesn't necessarily mean she's a House member, but she certainly cannot be a House member unless she is a politician.
 
@@ -446,7 +427,7 @@ Therefore, the statement of modus tollens is a tautology.
 ::::
 :::
 
-The statements $P$ and $Q$ are [logically equivalent]{.concept entry="Logical equivalence" definition="$P$ and $Q$ are logically equivalent when $P \to Q$ and $Q \to P$.  Logical equivalence holds when the truth values of the statements match --- both are [true]{.tt} or both are [false]{.ff}."} when $P \to Q$ and $Q \to P$.
+The statements $P$ and $Q$ are [logically equivalent]{.concept entry="Logical equivalence" definition="$P$ and $Q$ are logically equivalent when $P \to Q$ and $Q \to P$.  Logical equivalence holds when the truth values of the statements match---both are [true]{.tt} or both are [false]{.ff}."} when $P \to Q$ and $Q \to P$.
 In this case, the truth values of the two statements are linked: either $P$ and $Q$ are both true, or else $P$ and $Q$ are both false.
 $P$ is a necessary and sufficient condition for $Q$, and $Q$ is a necessary and sufficient condition for $P$.
 In words, we may use "$P$ if and only if $Q$" to describe this state of affairs.
@@ -459,9 +440,9 @@ Personally, I use "iff" only if I'm taking notes or writing on the whiteboard, n
 As an example, take the "minimalist conception" of democracy posed by @przeworski2024decides [5]: "A regime is democratic if and only if people are free to choose, including to remove, governments."
 Let $P$ be the statement "The regime is democratic" and $Q$ be the statement "The regime's people are free to choose, including to remove, governments."
 
-- The statement $P \to Q$ means "The regime is democratic *only if* its people are free to choose, including to remove, governments" --- the people's ability to remove the government is a *necessary* condition for democracy.
+- The statement $P \to Q$ means "The regime is democratic *only if* its people are free to choose, including to remove, governments"---the people's ability to remove the government is a *necessary* condition for democracy.
 
-- The statement $Q \to P$ means "The regime is democratic *if* its people are free to choose, including to remove, governments" --- the people's ability to remove the government is a *sufficient* condition for democracy.
+- The statement $Q \to P$ means "The regime is democratic *if* its people are free to choose, including to remove, governments"---the people's ability to remove the government is a *sufficient* condition for democracy.
 
 Logical equivalence means $P$ implies $Q$ and vice versa, so we denote it with the [biconditional]{.concept definition="The statement $P \leftrightarrow Q$, meaning $P$ and $Q$ are logically equivalent."} $P \leftrightarrow Q$.
 The statement $P \leftrightarrow Q$ is [true]{.tt} whenever the truth values of $P$ and $Q$ match, and [false]{.ff} otherwise.
@@ -486,8 +467,6 @@ An important logical equivalence, closely related to modus tollens (@thm-modus-t
 The contrapositive is more useful in practice than you might expect.
 When you want to prove that $P \to Q$, sometimes it's easier to start with $\neg Q$ and show that $\neg P$ must hold than to start with $P$ and show that $Q$ must hold.
 Even more radically, as we'll see in @sec-proof-by-contradiction below, when you want to prove that $P$ is true, sometimes it's easiest to start with $\neg P$ and show that you end up with something known to be false.
-
-[Possible back-references to earlier uses of the contrapositive: @thm-differentiable-implies-continuous and the proof of @thm-first-order-condition]{.todo}
 
 ::: {#exr-contrapositive}
 Use a truth table to confirm that $P \to Q$ is logically equivalent to $\neg Q \to \neg P$.
@@ -529,7 +508,7 @@ There are three ways for the compound statement $F \land R$ to be false:
 
 3. $\neg F \land \neg R$: Finland and Russia both are not democracies.
 
-In other words, if $F \land R$ is false, then we know at least one of $F$ or $R$ must be false --- but without other information, we can't say which one.
+In other words, if $F \land R$ is false, then we know at least one of $F$ or $R$ must be false---but without other information, we can't say which one.
 In other other words, we can conclude from $\neg (F \land R)$ that $\neg F \lor \neg R$.
 The negation of an "and" statement gives us an "or" statement.
 
@@ -538,7 +517,9 @@ In the realm of high-school algebra, you might remember that $$-(f + r) = (-f) +
 Yet in the realm of sentential logic, the statement $\neg (F \land R)$ is [not]{.underline} equivalent to $\neg F \land \neg R$.
 
 [De Morgan's laws]{.concept definition='Conceptually, the idea that the negation of an "and" statement is an "or" statement, and vice versa.  Formally, the logical equivalences $\neg (P \land Q) \leftrightarrow \neg P \lor \neg Q$ and $\neg (P \lor Q) \leftrightarrow \neg P \land \neg Q$.'} are a pair of logical equivalences that tell us exactly how to combine negation with "and" and "or."
-Before stating them formally, here's how I think about them informally.
+If De Morgan sounds familiar to you, it's because the underlying logic is identical to the set theory result with the same name (@thm-demorgan-sets).
+
+Before stating the laws formally, here's how I think about them informally.
 
 - An "and" statement is strong, since $F \land R$ means that both underlying statements are true.
   The negation of an "and" statement must then be weak, because $\neg (F \land R)$ only means that at least one of the underlying statements is false.
@@ -577,19 +558,16 @@ I will prove the first law with a truth table, then leave the second one to you 
 ::::
 :::
 
-[Link to the set-theory De Morgan's laws (@thm-demorgan-sets), which students have now already seen]{.todo}
-
 ## Methods of proof
 
-The vast majority of proofs you'll read --- and write --- will not be in the form of a truth table.
-The number of rows in the truth table grows exponentially with the number of sentences, making it unwieldy to use truth tables to prove complex claims.
-For example, it is hard to imagine using a truth table to prove the [median voter theorem](https://en.wikipedia.org/wiki/Median_voter_theorem) [@black1948rationale], an important but relatively simple result as formal theories of politics go.
-
-::: {.aside}
+The vast majority of proofs you'll read---and write---will not be in the form of a truth table.
+The number of rows in the truth table grows exponentially^[
 "Grows exponentially" is a phrase with a precise meaning that people often use imprecisely.
 Here I mean it in the [literal sense](https://en.wikipedia.org/wiki/Exponential_growth), as a compound statement built from $N$ underlying sentences requires a truth table with $2^N$ rows.
 In words, each additional sentence doubles the number of rows in the truth table.
-:::
+]
+with the number of sentences, making it unwieldy to use truth tables to prove complex claims.
+For example, it is hard to imagine using a truth table to prove the [median voter theorem](https://en.wikipedia.org/wiki/Median_voter_theorem) [@black1948rationale], an important but relatively simple result as formal theories of politics go.
 
 A proof is written in ordinary language, just with a bit more attention to precision than you might use in other ordinary writing.
 The goal is to convince the reader of the truth of whatever claim you have made, following the basic rules of logical inference we have established here.
@@ -599,14 +577,12 @@ Use mathematical notation sparingly in proofs.
 Only use notation when it's necessary for precision or brevity.
 In almost all settings, it is much better to write "Let $n$ be an odd number" than to write "Let $n \in \{2m - 1 \mid m \in \mathbb{N}\}$."
 
-[Optional back-reference to set-builder notation (@sec-set-basics, @exr-set-builder); the old aside here explained the notation ahead of set theory]{.todo}
-
 :::: {.remark title="Reading proofs"}
 I'm deliberately more verbose in the proofs here than in the proofs you'd see in a published paper, or even in most textbooks.
-The structure of arguments in those venues tends to be the same as the one here, though --- they just have a bit less verbiage to hold the reader's hand.
+The structure of arguments in those venues tends to be the same as the one here, though---they just have a bit less verbiage to hold the reader's hand.
 
-In proofs in (other) textbooks and academic articles, you'll often see phrases like "It is obvious that..." or "It is straightforward to show that...".
-Students --- and professors! --- understandably find these statements frustrating or alienating, because whatever comes next often does not seem obvious or straightforward at all.
+In proofs in (other) textbooks and academic articles, you'll often see phrases like "It is obvious that..." or "It is straightforward to show that..."
+Students---and professors!---understandably find these statements frustrating or alienating, because whatever comes next often does not seem obvious or straightforward at all.
 But really, "It is obvious that..." is shorthand for:
 
 > The statement that comes next can be proved using mathematical methods that a reader of this document would typically have extensive practice with.
@@ -616,10 +592,8 @@ But really, "It is obvious that..." is shorthand for:
 > Because space is limited in this book or journal article, I haven't included all the gory details myself.
 
 What if the proof you're reading says something is obvious or straightforward, but you can't convince yourself it's true?
-After getting out your legal pad and trying to work it out yourself, that's when you should ask for help.
-I find myself in this situation often, and as of summer 2025 I've found that ChatGPT's `o4-mini-high` model gives great explanations when I'm stuck on something mathematical.
-[Update the summer 2025 model recommendation]{.todo}
-And throughout your careers here, you can always feel free to ask me or the other methods/formal theory faculty when you're stuck on something!
+The first thing you should do is get out your legal pad and try to work it out yourself.
+If you still can't get there, ask someone knowledgeable to help you!
 ::::
 
 ### Proving an "if" statement
@@ -649,18 +623,12 @@ To get there, we're going to use the common trick of breaking the proof into cas
 We know that either $P$ is true or $P$ is false (i.e., $P \lor \neg P$ is a tautology).
 Let's show that either one of these possibilities leads to the conclusion we want, namely that $P \to R$.
 
-::: {.aside}
-Are you skeptical that this trick is logically valid?
-If so, don't worry --- you'll prove its logical validity yourself on the problem set.
-[This refers to the 2025 logic problem set; no 2026 logic problem set exists yet]{.todo}
-:::
-
 > There are two cases to consider: when $P$ is true, and when $P$ is false.
 > We will show that $P \to R$ holds in both cases.
 
 As you might already know from trying to read proofs, it's easy for a reader to get lost in the formal logic.
 So the line above is just an explicit signpost, attempting to signal: "We're going to break the proof into mutually exhaustive cases, showing that each case leads to our desired conclusion, and thus the conclusion must hold."
-It's kind of like writing comments in your R code --- not strictly necessary for the program to work, but very helpful for anyone who's trying to follow it.
+It's kind of like writing comments in your R code---not strictly necessary for the program to work, but very helpful for anyone who's trying to follow it.
 
 > First, suppose $P$ is true.
 > Because $P$ and $P \to Q$ are both true, we conclude by modus ponens that $Q$ is true.
@@ -748,11 +716,6 @@ So the most straightforward way to prove that $P$ and $Q$ are equivalent is to p
 As an example, let's prove that the "and" operator is associative, meaning that $(P \land Q) \land R$ is logically equivalent to $P \land (Q \land R)$.
 The associative property is convenient because, at a minimum, it lets us kill the parentheses and write $P \land Q \land R$.
 
-::: {.aside}
-But be careful: you can't necessarily change or drop parentheses when you're using different operators.
-To wit, $(P \land Q) \lor R$ is not logically equivalent to $P \land (Q \lor R)$.
-:::
-
 ::: {#prp-land-associative name='Associativity of "and"'}
 The "and" operator is associative: $[(P \land Q) \land R] \leftrightarrow [P \land (Q \land R)]$.
 :::
@@ -781,14 +744,12 @@ Another common way to prove a claim like $P \leftrightarrow Q$ is to prove that 
 This is equivalent to the last method of proof, as we know that the contrapositive $\neg P \to \neg Q$ is equivalent to $Q \to P$ (see @exr-contrapositive).
 Despite this equivalence in a formal logical sense, sometimes for purposes of writing the proof in plain English it's easier to approach from this direction.
 
-There's one more way to prove a logical equivalence that's more concise --- but trickier --- than the two methods I mentioned above.
+There's one more way to prove a logical equivalence that's more concise---but trickier---than the two methods I mentioned above.
 This third way is what I'll call the [chain of equivalences]{.concept}: to prove that $P \leftrightarrow Q$, prove that there is some third statement $R$ for which $P \leftrightarrow R$ and $R \leftrightarrow Q$.
 Or add more steps in between if you need: prove that $P \leftrightarrow R$, that $R \leftrightarrow S$, that $S \leftrightarrow T$, and finally that $T \leftrightarrow Q$.
 The important thing to keep in mind is that every step along the way must be a full equivalence ("if and only if"), not a mere conditional (just "if" or just "only if").
 Usually I end up taking the long way to prove logical equivalences, but it's a nice treat when I can find a single chain of equivalence that works.
 For an example of a proof that works this way, see @sec-proof-by-induction below.
-
-[Carry over the set-theory proofs dropped in the 2026 rewrite (source: `git show cadc4a9^:set_theory.qmd`): proofs of @prp-subset-transitive, @cor-equality-transitive, @prp-intersection-subset-union, @thm-demorgan-sets; empty-set properties; inverse of a bijection is a bijection; finite cardinality exercise]{.todo}
 
 ### Proof by contradiction {#sec-proof-by-contradiction}
 
@@ -872,9 +833,7 @@ Vacuous truth of $\neg P \to F$ means that $\neg (\neg P)$ is true, which is equ
 Therefore, $\neg P \to F$ implies that $P$ is true.
 :::
 
-### Proof by induction {#sec-proof-by-induction}
-
-[Induction is not on the 2026 syllabus: keep, mark optional, or cut? @prp-land-associative and the chain-of-equivalences pointer above exist mainly for this section]{.todo}
+### Proof by induction (optional) {#sec-proof-by-induction}
 
 Earlier we saw De Morgan's laws (@thm-demorgan-logic), which tell us that $\neg (P_1 \land P_2)$ is logically equivalent to $\neg P_1 \lor \neg P_2$.
 Can we extend this law to more than two statements?
@@ -944,9 +903,6 @@ Because $k \geq 1$, we have $2 \times (k + 1) \geq (k + 1) + 1$.
 Putting this all together, we have $$2^{k+1} = 2 \times 2^k \geq 2 \times (k + 1) \geq (k + 1) + 1,$$ proving the induction step.
 ::::
 :::
-
-
-["For all" and "there exists" statements (Dec 10 session). Seed: the `nte-proving-for-all` callout in `git show cadc4a9^:set_theory.qmd`. Examples: @def-function-limit-formal, @def-one-to-one, @def-onto]{.todo}
 
 ::: {#concept-review}
 :::

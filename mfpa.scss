@@ -529,6 +529,22 @@ details.answer-block[open] > .answer-body {
 }
 .pitfall { border-left-color: $danger; }
 
+// A quotation inside an aside keeps the Source Serif italic of an ordinary
+// blockquote: Archivo has no true italic weight here and comes out as a heavy
+// slanted sans. Size matches the aside, and there is no rule of its own: the
+// aside's accent rule already sits right beside it. Indent alone sets it off.
+.remark,
+.pitfall {
+    blockquote, .blockquote {
+        margin: 0.8rem 0;
+        padding: 0 0 0 1rem;
+        border-left: none;
+        font-size: 1em;
+
+        p { font-family: $font-family-sans-serif; }
+    }
+}
+
 .remark-title {
     display: block;
     font-family: $headings-font-family;
