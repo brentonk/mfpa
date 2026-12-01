@@ -30,6 +30,20 @@ local function is_print()
 end
 
 function Div(el)
+  -- Print: margin content (`::: {.aside}` / `.column-margin`) is set inline as
+  -- an untitled remark-style aside, as the website already does. Left alone,
+  -- a single margin block makes Quarto's Typst book format switch on the
+  -- marginalia layout for the WHOLE book (a ~1.6in sidenote column plus
+  -- gutters on every page). Must run pre-ast, before Quarto scans for margin
+  -- content.
+  if is_print() and (el.classes:includes("aside") or el.classes:includes("column-margin")) then
+    local blocks = pandoc.List()
+    blocks:insert(pandoc.RawBlock("typst", '#mfpa-aside("remark")['))
+    blocks:extend(el.content)
+    blocks:insert(pandoc.RawBlock("typst", ']'))
+    return blocks
+  end
+
   local is_remark   = el.classes:includes("remark")
   local is_pitfall  = el.classes:includes("pitfall")
   local is_optional = el.classes:includes("optional")
