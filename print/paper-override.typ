@@ -83,3 +83,12 @@
 #show figure.where(kind: "lemma"): theorem-box
 #show figure.where(kind: "example"): theorem-box
 #show figure.where(kind: "exercise"): theorem-box
+
+// --- Proofs: left-aligned, un-boxed ----------------------------------------
+// Proofs are theorion frames too (kind "proof"), so the same blanket figure
+// centering applies. Keep them as plain running text — boxes are for the
+// formal results above — just left-aligned and allowed to break across pages.
+#show figure.where(kind: "proof"): it => {
+  set align(left)
+  block(width: 100%, breakable: true, spacing: 1.2em, it.body)
+}
