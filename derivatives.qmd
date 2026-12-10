@@ -318,7 +318,6 @@ Because the denominator of that formula approaches zero as we take the limit, it
 To begin with, you never need to bother trying to calculate the derivative of a function at a point where the function is not continuous---it won't exist.
 In logic-speak: if $f$ is not continuous at $c$, then $f'(c)$ does not exist.
 Or, equivalently (never forget the contrapositive!), if $f'(c)$ exists, then $f$ is continuous at $c$.
-[The contrapositive is not defined until @sec-logic; add a forward pointer?]{.todo}
 
 ::: {#thm-differentiable-implies-continuous name="Differentiable implies continuous"}
 Consider a function $f : X \to \mathbb{R}$, where $X \subseteq \mathbb{R}$, and the point $c \in X$.

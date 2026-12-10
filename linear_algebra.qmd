@@ -1166,7 +1166,6 @@ A square matrix is invertible if and only if its columns are linearly independen
 :::
 
 Remember that an "if and only if" statement is a logical equivalence, working in all directions.
-["Remember": logical equivalence is not covered until @sec-logic]{.todo}
 In other words, all of the following statements follow from @thm-invertible-columns:
 
 - If a square matrix is invertible, its columns are linearly independent.
